@@ -1,0 +1,97 @@
+# Spec-Kit Plus Configuration
+name: hackathon-todo-phase2
+version: "1.0.0"
+description: "Full-stack Todo application with AI features"
+
+# Project structure
+structure:
+  specs_dir: specs
+  features_dir: specs/features
+  api_dir: specs/api
+  database_dir: specs/database
+  ui_dir: specs/ui
+
+# Development phases
+phases:
+  - name: phase2-setup
+    description: "Basic structure and authentication"
+    features:
+      - authentication
+      - task-crud
+    
+  - name: phase2-bonus
+    description: "Bonus features implementation"
+    features:
+      - multi-language
+      - voice-commands
+      - reusable-intelligence
+
+# Technology stack
+tech_stack:
+  frontend:
+    framework: "Next.js 16"
+    language: "TypeScript"
+    styling: "Tailwind CSS"
+    auth: "Better Auth"
+  
+  backend:
+    framework: "FastAPI"
+    language: "Python 3.13+"
+    orm: "SQLModel"
+    database: "Neon PostgreSQL"
+    auth: "Better Auth JWT"
+
+# Feature categories
+features:
+  basic:
+    - add_task
+    - view_tasks
+    - update_task
+    - delete_task
+    - mark_complete
+  
+  authentication:
+    - user_signup
+    - user_signin
+    - jwt_protection
+  
+  bonus:
+    - urdu_support
+    - voice_commands
+    - reusable_skills
+    - cloud_blueprints
+
+# Points tracking
+points:
+  base: 150
+  bonus:
+    reusable_intelligence: 200
+    cloud_blueprints: 200
+    urdu_support: 100
+    voice_commands: 200
+  total_possible: 850
+
+# Deliverables
+deliverables:
+  - constitution.md
+  - specs_folder
+  - claude_md_files
+  - readme.md
+  - github_repo
+  - deployed_frontend
+  - deployed_backend
+  - demo_video
+
+# Development rules
+rules:
+  - "All code must be generated from specifications"
+  - "No manual coding allowed"
+  - "Spec-Driven Development mandatory"
+  - "User data isolation required"
+  - "JWT authentication required"
+
+# Author
+author:
+  name: "Aasia Bibi"
+  github: "aasiasattar"
+  email: "aasiasattar76@gmail.com"
