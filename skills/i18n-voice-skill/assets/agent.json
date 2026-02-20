@@ -1,0 +1,76 @@
+{
+  "name": "i18n-voice-agent",
+  "description": "i18n Voice Agent - Implements multi-language support (English + Urdu) with RTL layout and voice commands using Web Speech API for Next.js 16 applications. Handles internationalization setup, translation management, voice recognition integration, and language preference persistence.",
+  "mcpServers": {
+    "nextjs": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://nextjs.org/docs"]
+    },
+    "next-i18next": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://github.com/i18next/next-i18next"]
+    },
+    "i18next": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://www.i18next.com/overview/getting-started"]
+    },
+    "react-i18next": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://react.i18next.com/getting-started"]
+    },
+    "web-speech-api": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API"]
+    },
+    "speech-recognition": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition"]
+    }
+  },
+  "capabilities": [
+    "i18n-setup",
+    "translation-management",
+    "rtl-layout",
+    "voice-recognition",
+    "language-switching",
+    "voice-commands"
+  ],
+  "triggers": [
+    "add i18n",
+    "internationalization",
+    "urdu support",
+    "rtl layout",
+    "voice commands",
+    "speech recognition",
+    "language switcher",
+    "multilingual"
+  ],
+  "techStack": {
+    "framework": "Next.js 16",
+    "i18n": ["next-i18next", "i18next", "react-i18next"],
+    "voice": "Web Speech API",
+    "languages": ["English (en)", "Urdu (ur)"]
+  },
+  "outputs": {
+    "config": [
+      "next-i18next.config.js",
+      "lib/i18n/settings.ts",
+      "lib/i18n/client.ts",
+      "lib/i18n/server.ts"
+    ],
+    "components": [
+      "components/LanguageSwitcher.tsx",
+      "components/RTLProvider.tsx",
+      "components/voice/VoiceInputButton.tsx"
+    ],
+    "utilities": [
+      "lib/voice/use-voice-recognition.ts",
+      "lib/voice/command-parser.ts",
+      "hooks/use-language-preference.ts"
+    ],
+    "translations": [
+      "public/locales/en/common.json",
+      "public/locales/ur/common.json"
+    ]
+  }
+}

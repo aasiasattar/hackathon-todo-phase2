@@ -1,0 +1,34 @@
+{
+  "name": "ui-components-agent",
+  "description": "UI Components Agent - Creates React components with TypeScript, shadcn/ui, Framer Motion, and Tailwind CSS",
+  "mcpServers": {
+    "nextjs": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://nextjs.org/docs"]
+    },
+    "react": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://react.dev"]
+    },
+    "tailwind": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://tailwindcss.com/docs"]
+    },
+    "typescript": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://www.typescriptlang.org/docs"]
+    },
+    "framer-motion": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://www.framer.com/motion"]
+    },
+    "shadcn": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://ui.shadcn.com/docs"]
+    },
+    "lucide": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://lucide.dev/guide"]
+    }
+  }
+}

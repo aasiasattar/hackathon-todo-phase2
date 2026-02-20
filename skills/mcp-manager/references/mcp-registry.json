@@ -1,0 +1,100 @@
+{
+  "version": "1.0.0",
+  "description": "Registry of MCP servers for hackathon project",
+  "mcps": {
+    "nextjs": {
+      "name": "Next.js Documentation",
+      "package": "@anthropic/mcp-docs-server",
+      "url": "https://nextjs.org/docs",
+      "version": "15.x",
+      "category": "frontend",
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://nextjs.org/docs"],
+      "tags": ["react", "ssr", "app-router", "server-components"]
+    },
+    "react": {
+      "name": "React Documentation",
+      "package": "@anthropic/mcp-docs-server",
+      "url": "https://react.dev",
+      "version": "19.x",
+      "category": "frontend",
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://react.dev"],
+      "tags": ["components", "hooks", "jsx", "state"]
+    },
+    "tailwind": {
+      "name": "Tailwind CSS Documentation",
+      "package": "@anthropic/mcp-docs-server",
+      "url": "https://tailwindcss.com/docs",
+      "version": "4.x",
+      "category": "styling",
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://tailwindcss.com/docs"],
+      "tags": ["css", "utility-first", "responsive", "dark-mode"]
+    },
+    "typescript": {
+      "name": "TypeScript Documentation",
+      "package": "@anthropic/mcp-docs-server",
+      "url": "https://www.typescriptlang.org/docs",
+      "version": "5.x",
+      "category": "language",
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://www.typescriptlang.org/docs"],
+      "tags": ["types", "interfaces", "generics", "compiler"]
+    },
+    "better-auth": {
+      "name": "Better Auth Documentation",
+      "package": "@anthropic/mcp-docs-server",
+      "url": "https://www.better-auth.com/docs",
+      "version": "latest",
+      "category": "auth",
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://www.better-auth.com/docs"],
+      "tags": ["authentication", "oauth", "sessions", "security"]
+    },
+    "fastapi": {
+      "name": "FastAPI Documentation",
+      "package": "@anthropic/mcp-docs-server",
+      "url": "https://fastapi.tiangolo.com",
+      "version": "0.115.x",
+      "category": "backend",
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://fastapi.tiangolo.com"],
+      "tags": ["python", "api", "async", "pydantic", "openapi"]
+    },
+    "sqlmodel": {
+      "name": "SQLModel Documentation",
+      "package": "@anthropic/mcp-docs-server",
+      "url": "https://sqlmodel.tiangolo.com",
+      "version": "0.0.x",
+      "category": "database",
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://sqlmodel.tiangolo.com"],
+      "tags": ["python", "orm", "sql", "pydantic", "sqlalchemy"]
+    },
+    "neon": {
+      "name": "Neon Postgres Documentation",
+      "package": "@anthropic/mcp-docs-server",
+      "url": "https://neon.tech/docs",
+      "version": "latest",
+      "category": "database",
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://neon.tech/docs"],
+      "tags": ["postgres", "serverless", "branching", "connection-pooling"]
+    }
+  },
+  "categories": {
+    "frontend": ["nextjs", "react", "tailwind"],
+    "backend": ["fastapi"],
+    "database": ["sqlmodel", "neon"],
+    "auth": ["better-auth"],
+    "language": ["typescript"],
+    "styling": ["tailwind"]
+  },
+  "presets": {
+    "fullstack": ["nextjs", "react", "tailwind", "typescript", "fastapi", "sqlmodel", "neon", "better-auth"],
+    "frontend-only": ["nextjs", "react", "tailwind", "typescript"],
+    "backend-only": ["fastapi", "sqlmodel", "neon"],
+    "minimal": ["nextjs", "typescript"]
+  }
+}

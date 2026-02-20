@@ -1,0 +1,119 @@
+{
+  "app": {
+    "title": "ٹاسک فلو",
+    "tagline": "آپ کا ذاتی کام منتظم",
+    "description": "آواز کی کمانڈز کے ساتھ اپنے کاموں کو مؤثر طریقے سے منظم کریں"
+  },
+  "nav": {
+    "home": "ہوم",
+    "tasks": "کام",
+    "signIn": "سائن ان",
+    "signUp": "سائن اپ",
+    "signOut": "سائن آؤٹ"
+  },
+  "auth": {
+    "welcome": "واپسی پر خوش آمدید",
+    "createAccount": "اپنا اکاؤنٹ بنائیں",
+    "signInPrompt": "جاری رکھنے کے لیے اپنے اکاؤنٹ میں سائن ان کریں",
+    "signUpPrompt": "آج ہی اپنے کام منظم کرنا شروع کریں",
+    "email": "ای میل",
+    "password": "پاس ورڈ",
+    "name": "نام",
+    "emailPlaceholder": "you@example.com",
+    "passwordPlaceholder": "اپنا پاس ورڈ درج کریں",
+    "namePlaceholder": "آپ کا نام",
+    "signInButton": "سائن ان",
+    "signUpButton": "اکاؤنٹ بنائیں",
+    "noAccount": "کوئی اکاؤنٹ نہیں ہے؟",
+    "hasAccount": "پہلے سے اکاؤنٹ ہے؟",
+    "or": "یا",
+    "backToHome": "ہوم پر واپس جائیں",
+    "passwordHint": "کم از کم 8 حروف ہونے چاہئیں",
+    "accountCreated": "اکاؤنٹ بن گیا! براہ کرم سائن ان کریں۔"
+  },
+  "tasks": {
+    "title": "میرے کام",
+    "subtitle": "منظم رہیں، فعال رہیں",
+    "addTask": "کام شامل کریں",
+    "addTaskPlaceholder": "کیا کرنا ہے؟",
+    "editTask": "کام میں ترمیم",
+    "taskTitle": "عنوان",
+    "taskTitlePlaceholder": "کام کا عنوان...",
+    "save": "محفوظ کریں",
+    "cancel": "منسوخ",
+    "delete": "حذف کریں",
+    "edit": "ترمیم",
+    "complete": "مکمل",
+    "uncomplete": "زیر التواء",
+    "emptyTitle": "کوئی کام نہیں ملا",
+    "emptyDescription": "شروع کرنے کے لیے اپنا پہلا کام شامل کریں!",
+    "loading": "کام لوڈ ہو رہے ہیں...",
+    "error": "کام لوڈ کرنے میں ناکام",
+    "all": "تمام",
+    "pending": "زیر التواء",
+    "completed": "مکمل",
+    "searchPlaceholder": "کام تلاش کریں...",
+    "clearFilters": "صاف کریں",
+    "taskCount": "{{count}} کام",
+    "taskCount_plural": "{{count}} کام"
+  },
+  "voice": {
+    "startListening": "آواز ان پٹ شروع کریں",
+    "stopListening": "سننا بند کریں",
+    "listening": "سن رہا ہوں...",
+    "processing": "پراسیسنگ...",
+    "notSupported": "اس براؤزر میں آواز ان پٹ سپورٹ نہیں ہے",
+    "microphoneDenied": "مائیکروفون رسائی مسترد",
+    "noSpeech": "کوئی تقریر نہیں ملی",
+    "networkError": "نیٹ ورک خرابی",
+    "tryAgain": "دوبارہ کوشش کریں",
+    "speakNow": "اب بولیں...",
+    "commandHint": "کہیں: کام بنائیں، کام مکمل کریں، یا کام حذف کریں",
+    "commandSuccess": "کمانڈ کامیاب!",
+    "commandFailed": "کمانڈ سمجھ نہیں آئی",
+    "commands": {
+      "create": "کام بنائیں",
+      "complete": "کام مکمل کریں",
+      "delete": "کام حذف کریں"
+    }
+  },
+  "language": {
+    "select": "زبان منتخب کریں",
+    "english": "انگریزی",
+    "urdu": "اردو",
+    "switchTo": "{{language}} میں تبدیل کریں"
+  },
+  "common": {
+    "loading": "لوڈ ہو رہا ہے...",
+    "error": "ایک خرابی ہوئی",
+    "retry": "دوبارہ کوشش",
+    "close": "بند کریں",
+    "confirm": "تصدیق کریں",
+    "yes": "ہاں",
+    "no": "نہیں"
+  },
+  "home": {
+    "hero": {
+      "title": "اپنے کاموں میں مہارت حاصل کریں",
+      "titleHighlight": "آواز کے ساتھ",
+      "subtitle": "ذہین ٹوڈو ایپ جو آپ کی سنتی ہے۔ انگریزی یا اردو میں قدرتی آواز کمانڈز کا استعمال کرتے ہوئے کام بنائیں، مکمل کریں اور منظم کریں۔",
+      "cta": "شروع کریں",
+      "ctaSecondary": "مزید جانیں"
+    },
+    "features": {
+      "title": "ٹاسک فلو کیوں؟",
+      "voice": {
+        "title": "آواز کی کمانڈز",
+        "description": "قدرتی تقریر کا استعمال کرتے ہوئے ہینڈز فری کام بنائیں اور منظم کریں"
+      },
+      "multilingual": {
+        "title": "کثیر لسانی",
+        "description": "RTL لے آؤٹ کے ساتھ انگریزی اور اردو کی مکمل سپورٹ"
+      },
+      "sync": {
+        "title": "کلاؤڈ سنک",
+        "description": "آپ کے کام آپ کے تمام آلات میں مطابقت پذیر رہتے ہیں"
+      }
+    }
+  }
+}

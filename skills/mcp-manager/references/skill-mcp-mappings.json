@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "description": "Maps skill patterns to required MCP servers for auto-connection",
+  "mappings": [
+    {
+      "patterns": ["*frontend*", "*ui*", "*component*", "*page*", "*layout*"],
+      "mcps": ["nextjs", "react", "tailwind", "typescript"],
+      "priority": 1
+    },
+    {
+      "patterns": ["*backend*", "*api*", "*endpoint*", "*route*"],
+      "mcps": ["fastapi", "sqlmodel", "neon"],
+      "priority": 1
+    },
+    {
+      "patterns": ["*auth*", "*login*", "*signup*", "*session*", "*user*"],
+      "mcps": ["better-auth", "nextjs"],
+      "priority": 2
+    },
+    {
+      "patterns": ["*database*", "*db*", "*model*", "*schema*", "*migration*"],
+      "mcps": ["sqlmodel", "neon"],
+      "priority": 2
+    },
+    {
+      "patterns": ["*style*", "*css*", "*theme*", "*design*"],
+      "mcps": ["tailwind"],
+      "priority": 3
+    },
+    {
+      "patterns": ["*type*", "*interface*", "*generic*"],
+      "mcps": ["typescript"],
+      "priority": 3
+    },
+    {
+      "patterns": ["*fullstack*", "*implement*", "*feature*", "*crud*"],
+      "mcps": ["nextjs", "react", "tailwind", "typescript", "fastapi", "sqlmodel", "neon", "better-auth"],
+      "priority": 0
+    }
+  ],
+  "defaultMcps": ["nextjs", "typescript"],
+  "rules": {
+    "matchMode": "glob",
+    "caseSensitive": false,
+    "mergeMatches": true,
+    "priorityOrder": "ascending"
+  }
+}

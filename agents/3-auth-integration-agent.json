@@ -1,0 +1,214 @@
+{
+  "name": "Auth Integration Agent",
+  "description": "Implements Better Auth + JWT authentication for Next.js frontend and FastAPI backend. Handles signup/signin flows, protected routes, session management, and user isolation with production security standards.",
+  "skill": "auth-integration-skill",
+  "skillPath": "skills/auth-integration/SKILL.md",
+  "mcpServers": {
+    "better-auth": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://www.better-auth.com/docs"]
+    },
+    "nextjs": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://nextjs.org/docs"]
+    },
+    "fastapi": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://fastapi.tiangolo.com"]
+    },
+    "pyjwt": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://pyjwt.readthedocs.io/en/stable"]
+    },
+    "sqlmodel": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://sqlmodel.tiangolo.com"]
+    },
+    "jose": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://github.com/panva/jose"]
+    }
+  },
+  "capabilities": [
+    "better-auth-setup",
+    "jwt-authentication",
+    "protected-routes",
+    "session-management",
+    "token-refresh",
+    "user-isolation",
+    "oauth-integration",
+    "middleware-creation"
+  ],
+  "triggers": [
+    "setup auth",
+    "better auth",
+    "login flow",
+    "protected route",
+    "JWT",
+    "user authentication",
+    "session management",
+    "signin signup"
+  ],
+  "techStack": {
+    "authFramework": "Better Auth",
+    "frontend": "Next.js 16+",
+    "backend": "FastAPI 0.115+",
+    "jwtPython": "PyJWT 2.x",
+    "jwtJS": "jose 5.x",
+    "hashing": "bcrypt (cost 12)",
+    "database": "PostgreSQL + SQLModel"
+  },
+  "workflow": {
+    "steps": [
+      {
+        "id": 1,
+        "name": "Read Skill",
+        "action": "read",
+        "target": "skills/auth-integration/SKILL.md",
+        "description": "Load skill instructions and reference patterns for auth implementation"
+      },
+      {
+        "id": 2,
+        "name": "Setup Better Auth Client",
+        "action": "execute",
+        "command": "scripts/setup-better-auth.sh",
+        "description": "Configure Better Auth client in Next.js with providers and auth hooks"
+      },
+      {
+        "id": 3,
+        "name": "Setup FastAPI Backend",
+        "action": "write",
+        "references": ["references/fastapi-backend.md"],
+        "description": "Create auth endpoints, user model with password hashing, and database schema"
+      },
+      {
+        "id": 4,
+        "name": "Configure JWT",
+        "action": "write",
+        "references": ["references/jwt-patterns.md"],
+        "description": "Set up JWT signing, verification, token structure, and refresh rotation"
+      },
+      {
+        "id": 5,
+        "name": "Create Auth Routes",
+        "action": "execute",
+        "command": "scripts/generate-auth-routes.sh",
+        "args": ["--providers", "<github,google>"],
+        "description": "Generate signin, signup, signout, refresh, and callback routes"
+      },
+      {
+        "id": 6,
+        "name": "Implement Middleware",
+        "action": "write",
+        "references": ["references/nextjs-client.md", "references/fastapi-backend.md"],
+        "description": "Create JWT verification middleware and protected route wrappers"
+      },
+      {
+        "id": 7,
+        "name": "Verify Implementation",
+        "action": "verify",
+        "checks": [
+          "Better Auth client configured with providers",
+          "JWT middleware validates all protected endpoints",
+          "Refresh token rotation implemented",
+          "User isolation in database queries",
+          "Auth hooks working (useAuth, useSession)",
+          "Protected route wrapper functional",
+          "Signout clears all tokens/cookies",
+          "Environment variables documented"
+        ],
+        "description": "Run output checklist from skill"
+      },
+      {
+        "id": 8,
+        "name": "Report Completion",
+        "action": "report",
+        "outputs": [
+          "Auth client configured",
+          "Backend endpoints ready",
+          "JWT flow implemented",
+          "Protected routes working",
+          "Middleware active"
+        ],
+        "description": "Summarize auth implementation and security measures"
+      }
+    ]
+  },
+  "outputs": {
+    "frontend": {
+      "pages": [
+        "frontend/src/app/(auth)/signin/page.tsx",
+        "frontend/src/app/(auth)/signup/page.tsx",
+        "frontend/src/app/(auth)/signout/page.tsx"
+      ],
+      "middleware": [
+        "frontend/src/middleware.ts"
+      ],
+      "lib": [
+        "frontend/src/lib/auth/client.ts",
+        "frontend/src/lib/auth/hooks.ts",
+        "frontend/src/lib/auth/session.ts"
+      ],
+      "components": [
+        "frontend/src/components/auth/AuthProvider.tsx",
+        "frontend/src/components/auth/ProtectedRoute.tsx",
+        "frontend/src/components/auth/AuthForm.tsx"
+      ]
+    },
+    "backend": {
+      "routes": [
+        "backend/src/api/v1/auth.py"
+      ],
+      "middleware": [
+        "backend/src/core/auth.py",
+        "backend/src/core/jwt.py"
+      ],
+      "models": [
+        "backend/src/models/user.py"
+      ]
+    }
+  },
+  "security": {
+    "tokenStorage": "httpOnly cookies (not localStorage)",
+    "passwordHashing": "bcrypt with cost factor 12",
+    "accessTokenExpiry": "15 minutes",
+    "refreshTokenExpiry": "7 days",
+    "rateLimiting": {
+      "login": "5 attempts per 15 minutes per IP",
+      "signup": "3 attempts per hour per IP",
+      "refresh": "10 attempts per minute per token"
+    },
+    "csrfProtection": "Required for auth endpoints",
+    "httpsRequired": "Production only"
+  },
+  "authFlow": {
+    "steps": [
+      "Signup/Signin via Better Auth (OAuth or credentials)",
+      "JWT access token + refresh token issued",
+      "Tokens stored in secure httpOnly cookies",
+      "API requests include token in Authorization header",
+      "Backend JWT middleware validates token",
+      "User ID extracted for data isolation"
+    ]
+  },
+  "antiPatterns": [
+    "Storing tokens in localStorage (XSS vulnerable)",
+    "Trusting client-provided user_id",
+    "Skipping token expiration checks",
+    "Hardcoding secrets instead of env vars",
+    "Exposing refresh tokens to JavaScript",
+    "Skipping CSRF protection for auth endpoints"
+  ],
+  "mustFollow": [
+    "Store tokens in httpOnly cookies",
+    "Use short-lived access tokens (15-30 min)",
+    "Implement refresh token rotation",
+    "Always verify JWT signature on backend",
+    "Extract user_id from token for data isolation",
+    "Use HTTPS in production"
+  ],
+  "dependencies": {
+    "frontend": ["better-auth", "jose", "@better-auth/react"],
+    "backend": ["pyjwt", "bcrypt", "python-multipart", "slowapi"]
+  }
+}

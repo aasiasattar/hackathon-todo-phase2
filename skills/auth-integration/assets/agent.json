@@ -1,0 +1,26 @@
+{
+  "name": "auth-integration-agent",
+  "description": "Auth Integration Agent - Implements Better Auth + JWT authentication for Next.js 16 and FastAPI",
+  "mcpServers": {
+    "nextjs": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://nextjs.org/docs"]
+    },
+    "better-auth": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://www.better-auth.com/docs"]
+    },
+    "fastapi": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://fastapi.tiangolo.com"]
+    },
+    "pyjwt": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://pyjwt.readthedocs.io/en/stable"]
+    },
+    "sqlmodel": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://sqlmodel.tiangolo.com"]
+    }
+  }
+}

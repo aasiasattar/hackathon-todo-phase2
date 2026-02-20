@@ -1,0 +1,135 @@
+openapi: 3.1.0
+info:
+  title: i18n Preferences API
+  description: API for managing user language preferences
+  version: 1.0.0
+
+servers:
+  - url: /api/v1
+    description: API v1
+
+paths:
+  /preferences/language:
+    get:
+      summary: Get user's language preference
+      description: Returns the authenticated user's language preference
+      operationId: getLanguagePreference
+      tags:
+        - Preferences
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Language preference retrieved
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LanguagePreferenceResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+    patch:
+      summary: Update user's language preference
+      description: Updates the authenticated user's language preference
+      operationId: updateLanguagePreference
+      tags:
+        - Preferences
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LanguagePreferenceUpdate'
+      responses:
+        '200':
+          description: Language preference updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LanguagePreferenceResponse'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: access_token
+      description: JWT access token stored in HTTP-only cookie
+
+  schemas:
+    LanguagePreferenceUpdate:
+      type: object
+      required:
+        - language
+      properties:
+        language:
+          type: string
+          enum: ['en', 'ur']
+          description: Language code
+          example: ur
+
+    LanguagePreferenceResponse:
+      type: object
+      required:
+        - language
+        - direction
+      properties:
+        language:
+          type: string
+          enum: ['en', 'ur']
+          description: Current language code
+          example: ur
+        direction:
+          type: string
+          enum: ['ltr', 'rtl']
+          description: Text direction for the language
+          example: rtl
+
+    Error:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: object
+          required:
+            - code
+            - message
+          properties:
+            code:
+              type: string
+              description: Error code
+              example: VALIDATION_ERROR
+            message:
+              type: string
+              description: Human-readable error message
+              example: Invalid language code
+
+  responses:
+    Unauthorized:
+      description: Authentication required
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              code: UNAUTHORIZED
+              message: Authentication required
+
+    ValidationError:
+      description: Request validation failed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              code: VALIDATION_ERROR
+              message: Invalid language code. Must be 'en' or 'ur'

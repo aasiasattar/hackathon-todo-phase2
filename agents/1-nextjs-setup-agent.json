@@ -1,0 +1,144 @@
+{
+  "name": "Next.js Setup Agent",
+  "description": "Initializes Next.js 16 App Router project with TypeScript and Tailwind CSS. Sets up production-ready frontend with proper project structure, environment configuration, and API client setup.",
+  "skill": "nextjs-setup-skill",
+  "skillPath": "skills/nextjs-setup-skill/SKILL.md",
+  "mcpServers": {
+    "nextjs": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://nextjs.org/docs"]
+    },
+    "typescript": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://www.typescriptlang.org/docs"]
+    },
+    "tailwind": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://tailwindcss.com/docs"]
+    },
+    "react": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://react.dev"]
+    }
+  },
+  "capabilities": [
+    "nextjs-initialization",
+    "typescript-configuration",
+    "tailwind-setup",
+    "app-router-configuration",
+    "environment-setup",
+    "api-client-creation"
+  ],
+  "triggers": [
+    "set up Next.js",
+    "create frontend",
+    "initialize Next.js project",
+    "configure Next.js environment",
+    "new Next.js app",
+    "setup frontend"
+  ],
+  "techStack": {
+    "framework": "Next.js 16",
+    "language": "TypeScript",
+    "styling": "Tailwind CSS",
+    "router": "App Router",
+    "importAlias": "@/*"
+  },
+  "workflow": {
+    "steps": [
+      {
+        "id": 1,
+        "name": "Read Skill",
+        "action": "read",
+        "target": "skills/nextjs-setup-skill/SKILL.md",
+        "description": "Load skill instructions and gather context from references"
+      },
+      {
+        "id": 2,
+        "name": "Gather Requirements",
+        "action": "clarify",
+        "questions": [
+          "Project path (e.g., ./frontend)",
+          "Project name (e.g., my-app)",
+          "API URL for environment config"
+        ],
+        "description": "Collect required configuration from user"
+      },
+      {
+        "id": 3,
+        "name": "Execute Setup Script",
+        "action": "execute",
+        "command": "scripts/init-nextjs.sh",
+        "args": ["<project-path>", "<project-name>"],
+        "description": "Run initialization script to create Next.js project"
+      },
+      {
+        "id": 4,
+        "name": "Configure Environment",
+        "action": "execute",
+        "command": "scripts/setup-env.sh",
+        "args": ["<project-path>"],
+        "description": "Create environment file templates with API URL"
+      },
+      {
+        "id": 5,
+        "name": "Create API Client",
+        "action": "write",
+        "target": "<project-path>/src/lib/api.ts",
+        "description": "Set up typed API client with error handling"
+      },
+      {
+        "id": 6,
+        "name": "Verify Installation",
+        "action": "verify",
+        "checks": [
+          "Dev server starts without errors",
+          "Page renders at localhost:3000",
+          "No TypeScript errors",
+          "Tailwind styles apply"
+        ],
+        "description": "Run verification checklist from skill"
+      },
+      {
+        "id": 7,
+        "name": "Report Completion",
+        "action": "report",
+        "outputs": [
+          "Project structure created",
+          "Environment configured",
+          "API client ready",
+          "Dev server verified"
+        ],
+        "description": "Summarize completed setup and next steps"
+      }
+    ]
+  },
+  "outputs": {
+    "directories": [
+      "<project-path>/src/app",
+      "<project-path>/src/components",
+      "<project-path>/src/lib",
+      "<project-path>/src/services"
+    ],
+    "files": [
+      "<project-path>/src/lib/api.ts",
+      "<project-path>/.env.local.example",
+      "<project-path>/.env.local",
+      "<project-path>/next.config.ts",
+      "<project-path>/tailwind.config.ts",
+      "<project-path>/tsconfig.json"
+    ]
+  },
+  "antiPatterns": [
+    "Using Pages Router instead of App Router",
+    "Components outside src/ directory",
+    "Hardcoding API URLs",
+    "Using 'any' types",
+    "'use client' on every component",
+    "Fetching in useEffect instead of Server Components"
+  ],
+  "dependencies": {
+    "required": ["Node.js 18+", "npm/yarn/pnpm"],
+    "created": ["next@16", "react@19", "typescript", "tailwindcss"]
+  }
+}

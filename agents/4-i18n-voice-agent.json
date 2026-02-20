@@ -1,0 +1,244 @@
+{
+  "name": "i18n Voice Agent",
+  "description": "Implements multi-language support (English + Urdu) with RTL layout and voice commands using Web Speech API for Next.js 16 applications. Handles internationalization, translation management, voice recognition, and language preference persistence.",
+  "skill": "i18n-voice-skill",
+  "skillPath": "skills/i18n-voice-skill/SKILL.md",
+  "mcpServers": {
+    "next-i18next": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://github.com/i18next/next-i18next"]
+    },
+    "i18next": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://www.i18next.com/overview/getting-started"]
+    },
+    "react-i18next": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://react.i18next.com/getting-started"]
+    },
+    "web-speech-api": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API"]
+    },
+    "speech-recognition": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition"]
+    },
+    "react": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://react.dev"]
+    },
+    "nextjs": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://nextjs.org/docs"]
+    }
+  },
+  "capabilities": [
+    "i18n-setup",
+    "translation-management",
+    "rtl-layout",
+    "voice-recognition",
+    "language-switching",
+    "voice-commands",
+    "urdu-typography",
+    "speech-api-integration"
+  ],
+  "triggers": [
+    "add i18n",
+    "internationalization",
+    "urdu support",
+    "rtl layout",
+    "voice commands",
+    "speech recognition",
+    "language switcher",
+    "multilingual",
+    "voice input"
+  ],
+  "techStack": {
+    "framework": "Next.js 16",
+    "i18n": ["next-i18next", "i18next", "react-i18next"],
+    "voice": "Web Speech API",
+    "languages": ["English (en)", "Urdu (ur)"],
+    "font": "Noto Nastaliq Urdu",
+    "persistence": "localStorage + cookies"
+  },
+  "workflow": {
+    "steps": [
+      {
+        "id": 1,
+        "name": "Read Skill",
+        "action": "read",
+        "target": "skills/i18n-voice-skill/SKILL.md",
+        "description": "Load skill instructions and reference patterns for i18n and voice"
+      },
+      {
+        "id": 2,
+        "name": "Setup i18n",
+        "action": "execute",
+        "command": "scripts/setup-i18n.sh",
+        "description": "Install next-i18next dependencies and create configuration"
+      },
+      {
+        "id": 3,
+        "name": "Create Translations",
+        "action": "execute",
+        "command": "scripts/generate-translations.sh",
+        "description": "Generate English and Urdu translation files with common keys"
+      },
+      {
+        "id": 4,
+        "name": "Implement RTL Layout",
+        "action": "write",
+        "references": ["references/rtl-patterns.md"],
+        "templates": ["assets/templates/RTLProvider.tsx"],
+        "description": "Create RTL-aware layout wrapper with CSS logical properties"
+      },
+      {
+        "id": 5,
+        "name": "Setup Voice Recognition",
+        "action": "execute",
+        "command": "scripts/setup-voice.sh",
+        "references": ["references/voice-patterns.md"],
+        "description": "Integrate Web Speech API with visual feedback and error handling"
+      },
+      {
+        "id": 6,
+        "name": "Create Language Switcher",
+        "action": "write",
+        "templates": ["assets/templates/LanguageSwitcher.tsx", "assets/templates/use-language-preference.ts"],
+        "description": "Build accessible language toggle with persistence"
+      },
+      {
+        "id": 7,
+        "name": "Verify Implementation",
+        "action": "verify",
+        "checks": {
+          "implementation": [
+            "next-i18next.config.js created",
+            "Translation files for en and ur created",
+            "RTLLayoutWrapper component implemented",
+            "LanguageSwitcher component implemented",
+            "VoiceInputButton component implemented",
+            "Voice command parser utility created",
+            "Language persistence hook created",
+            "All UI text uses translation keys"
+          ],
+          "rtlLayout": [
+            "Text alignment switches correctly",
+            "Flexbox/grid layouts reverse appropriately",
+            "Icons that should NOT mirror remain correct",
+            "Form inputs (email, tel, number) stay LTR",
+            "Urdu font rendering works (Noto Nastaliq Urdu)"
+          ],
+          "voiceRecognition": [
+            "Chrome desktop support works",
+            "Microphone permission flow handled",
+            "Error messages display correctly",
+            "Voice commands work in English mode",
+            "Voice commands work in Urdu mode (ur-PK)"
+          ],
+          "integration": [
+            "Language switch persists across reload",
+            "No SSR hydration mismatch errors",
+            "Voice input works after language switch"
+          ]
+        },
+        "description": "Run comprehensive output checklist from skill"
+      },
+      {
+        "id": 8,
+        "name": "Report Completion",
+        "action": "report",
+        "outputs": [
+          "i18n configured",
+          "Translations created (en + ur)",
+          "RTL layout working",
+          "Voice recognition active",
+          "Language persistence ready"
+        ],
+        "description": "Summarize implementation and bonus points earned"
+      }
+    ]
+  },
+  "outputs": {
+    "config": [
+      "frontend/next-i18next.config.js",
+      "frontend/src/lib/i18n/settings.ts",
+      "frontend/src/lib/i18n/client.ts",
+      "frontend/src/lib/i18n/server.ts"
+    ],
+    "translations": [
+      "frontend/public/locales/en/common.json",
+      "frontend/public/locales/ur/common.json"
+    ],
+    "components": [
+      "frontend/src/components/i18n/LanguageSwitcher.tsx",
+      "frontend/src/components/i18n/RTLProvider.tsx",
+      "frontend/src/components/voice/VoiceInputButton.tsx"
+    ],
+    "utilities": [
+      "frontend/src/lib/voice/use-voice-recognition.ts",
+      "frontend/src/lib/voice/command-parser.ts",
+      "frontend/src/hooks/use-language-preference.ts"
+    ],
+    "middleware": [
+      "frontend/src/middleware.ts"
+    ]
+  },
+  "bonusPoints": {
+    "urduSupport": {
+      "points": 100,
+      "requirements": [
+        "Complete Urdu translations",
+        "RTL layout with CSS logical properties",
+        "Noto Nastaliq Urdu font loading",
+        "Language preference persistence"
+      ]
+    },
+    "voiceCommands": {
+      "points": 200,
+      "requirements": [
+        "Web Speech API integration",
+        "Voice input button with visual feedback",
+        "Command parser for both languages",
+        "Error handling and browser fallbacks"
+      ]
+    },
+    "total": 300
+  },
+  "browserSupport": {
+    "full": ["Chrome", "Edge"],
+    "partial": ["Safari (macOS 14.1+, iOS 14.5+)"],
+    "none": ["Firefox (fallback UI required)"]
+  },
+  "antiPatterns": [
+    "Using Pages Router patterns instead of App Router",
+    "Accessing localStorage during SSR",
+    "Assuming Web Speech API availability",
+    "Hardcoding language strings",
+    "Forgetting RTL-specific CSS adjustments",
+    "Ignoring browser compatibility for Speech API"
+  ],
+  "mustFollow": [
+    "Use App Router patterns (app/ directory)",
+    "Handle SSR hydration mismatch for language detection",
+    "Provide visual feedback during voice recording",
+    "Support offline fallback for voice recognition",
+    "Use semantic HTML for accessibility",
+    "Implement proper error handling for Speech API",
+    "Test RTL layout thoroughly",
+    "Ensure Urdu fonts load correctly"
+  ],
+  "versionRequirements": {
+    "nodejs": "18.0.0+",
+    "nextjs": "14.0.0+",
+    "next-i18next": "15.0.0+",
+    "i18next": "23.0.0+",
+    "react-i18next": "14.0.0+"
+  },
+  "dependencies": {
+    "i18n": ["next-i18next", "i18next", "react-i18next", "i18next-http-backend", "i18next-browser-languagedetector"],
+    "voice": ["Web Speech API (native)"],
+    "fonts": ["@next/font (Noto Nastaliq Urdu)"]
+  }
+}
