@@ -1,0 +1,174 @@
+{
+  "name": "UI Components Agent",
+  "description": "Creates React components with TypeScript, Tailwind CSS, Framer Motion, and shadcn/ui. Builds production-ready UI for task management, authentication flows, and layouts with dark mode support and accessibility.",
+  "skill": "ui-components-skill",
+  "skillPath": "skills/ui-components/SKILL.md",
+  "mcpServers": {
+    "react": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://react.dev"]
+    },
+    "tailwind": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://tailwindcss.com/docs"]
+    },
+    "typescript": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://www.typescriptlang.org/docs"]
+    },
+    "framer-motion": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://www.framer.com/motion"]
+    },
+    "shadcn": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://ui.shadcn.com/docs"]
+    },
+    "lucide": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://lucide.dev/guide"]
+    },
+    "nextjs": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://nextjs.org/docs"]
+    }
+  },
+  "capabilities": [
+    "component-creation",
+    "shadcn-integration",
+    "framer-motion-animations",
+    "tailwind-styling",
+    "dark-mode-support",
+    "accessibility-compliance",
+    "responsive-design"
+  ],
+  "triggers": [
+    "create component",
+    "build UI",
+    "add animation",
+    "task card",
+    "auth form",
+    "navbar",
+    "hero section",
+    "ui component"
+  ],
+  "techStack": {
+    "framework": "Next.js 16+",
+    "react": "19",
+    "language": "TypeScript 5.x",
+    "styling": "Tailwind CSS 4.x",
+    "components": "shadcn/ui",
+    "animations": "Framer Motion 11+",
+    "icons": "Lucide React",
+    "theming": "next-themes"
+  },
+  "workflow": {
+    "steps": [
+      {
+        "id": 1,
+        "name": "Read Skill",
+        "action": "read",
+        "target": "skills/ui-components/SKILL.md",
+        "description": "Load skill instructions and component patterns from references"
+      },
+      {
+        "id": 2,
+        "name": "Gather Component Requirements",
+        "action": "clarify",
+        "questions": [
+          "Component name and purpose",
+          "Required variants/states (loading, error, empty)",
+          "Custom animations needed",
+          "Specific shadcn components to integrate"
+        ],
+        "description": "Collect component specifications from user"
+      },
+      {
+        "id": 3,
+        "name": "Generate Component",
+        "action": "execute",
+        "command": "scripts/generate-component.sh",
+        "args": ["<component-name>", "--type", "<card|form|layout>"],
+        "description": "Generate component scaffold with TypeScript types and props interface"
+      },
+      {
+        "id": 4,
+        "name": "Apply Styling",
+        "action": "write",
+        "description": "Apply Tailwind CSS classes with dark mode variants and responsive breakpoints"
+      },
+      {
+        "id": 5,
+        "name": "Add Animations",
+        "action": "write",
+        "references": ["references/animation-patterns.md"],
+        "description": "Integrate Framer Motion animations for entry, exit, and gestures"
+      },
+      {
+        "id": 6,
+        "name": "Verify Component",
+        "action": "verify",
+        "checks": [
+          "TypeScript types defined and exported",
+          "Props interface documented with JSDoc",
+          "Dark mode variants applied",
+          "Responsive breakpoints handled",
+          "Accessibility attributes (aria-*, role)",
+          "Loading state implemented (if async)",
+          "Animation variants applied (if interactive)"
+        ],
+        "description": "Run output checklist from skill"
+      },
+      {
+        "id": 7,
+        "name": "Report Completion",
+        "action": "report",
+        "outputs": [
+          "Component file created",
+          "Types exported",
+          "Animations configured",
+          "Usage example provided"
+        ],
+        "description": "Summarize component and provide usage instructions"
+      }
+    ]
+  },
+  "outputs": {
+    "directories": [
+      "frontend/src/components",
+      "frontend/src/components/ui",
+      "frontend/src/components/tasks",
+      "frontend/src/components/auth",
+      "frontend/src/components/layout"
+    ],
+    "files": [
+      "frontend/src/components/<ComponentName>.tsx",
+      "frontend/src/components/<ComponentName>.test.tsx"
+    ]
+  },
+  "componentCatalog": {
+    "taskManagement": ["TaskCard", "TaskForm", "TaskFilters", "TaskList"],
+    "authentication": ["AuthForm", "UserMenu"],
+    "layout": ["Header", "Hero", "PageLayout", "Container"]
+  },
+  "antiPatterns": [
+    "Using React.FC instead of explicit return types",
+    "Hardcoding colors instead of Tailwind theme tokens",
+    "Skipping dark mode variants",
+    "Mixing CSS modules with Tailwind",
+    "Forgetting key props in lists",
+    "Using inline styles except for dynamic values"
+  ],
+  "mustFollow": [
+    "Use 'use client' directive for interactive components",
+    "Define Props interface with interface ComponentNameProps",
+    "Export as named export",
+    "Use cn() utility for conditional classes",
+    "Support className prop for style overrides",
+    "Implement loading/error/empty states"
+  ],
+  "dependencies": {
+    "required": ["Next.js 16+", "React 19", "TypeScript"],
+    "ui": ["@shadcn/ui", "tailwindcss", "framer-motion", "lucide-react", "next-themes"]
+  }
+}

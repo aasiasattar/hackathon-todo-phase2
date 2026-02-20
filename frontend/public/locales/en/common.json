@@ -1,0 +1,119 @@
+{
+  "app": {
+    "title": "TaskFlow",
+    "tagline": "Your personal task manager",
+    "description": "Manage your tasks efficiently with voice commands"
+  },
+  "nav": {
+    "home": "Home",
+    "tasks": "Tasks",
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "signOut": "Sign Out"
+  },
+  "auth": {
+    "welcome": "Welcome back",
+    "createAccount": "Create your account",
+    "signInPrompt": "Sign in to your account to continue",
+    "signUpPrompt": "Start managing your tasks today",
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "emailPlaceholder": "you@example.com",
+    "passwordPlaceholder": "Enter your password",
+    "namePlaceholder": "Your name",
+    "signInButton": "Sign In",
+    "signUpButton": "Create Account",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "or": "or",
+    "backToHome": "Back to home",
+    "passwordHint": "Must be at least 8 characters",
+    "accountCreated": "Account created! Please sign in."
+  },
+  "tasks": {
+    "title": "My Tasks",
+    "subtitle": "Stay organized, stay productive",
+    "addTask": "Add Task",
+    "addTaskPlaceholder": "What needs to be done?",
+    "editTask": "Edit Task",
+    "taskTitle": "Title",
+    "taskTitlePlaceholder": "Task title...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "complete": "Complete",
+    "uncomplete": "Mark as pending",
+    "emptyTitle": "No tasks found",
+    "emptyDescription": "Add your first task to get started!",
+    "loading": "Loading tasks...",
+    "error": "Failed to load tasks",
+    "all": "All",
+    "pending": "Pending",
+    "completed": "Done",
+    "searchPlaceholder": "Search tasks...",
+    "clearFilters": "Clear",
+    "taskCount": "{{count}} task",
+    "taskCount_plural": "{{count}} tasks"
+  },
+  "voice": {
+    "startListening": "Start voice input",
+    "stopListening": "Stop listening",
+    "listening": "Listening...",
+    "processing": "Processing...",
+    "notSupported": "Voice input not supported in this browser",
+    "microphoneDenied": "Microphone access denied",
+    "noSpeech": "No speech detected",
+    "networkError": "Network error",
+    "tryAgain": "Try again",
+    "speakNow": "Speak now...",
+    "commandHint": "Say: Create task, Complete task, or Delete task",
+    "commandSuccess": "Command executed!",
+    "commandFailed": "Could not understand command",
+    "commands": {
+      "create": "Create task",
+      "complete": "Complete task",
+      "delete": "Delete task"
+    }
+  },
+  "language": {
+    "select": "Select language",
+    "english": "English",
+    "urdu": "Urdu",
+    "switchTo": "Switch to {{language}}"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "retry": "Retry",
+    "close": "Close",
+    "confirm": "Confirm",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "home": {
+    "hero": {
+      "title": "Master Your Tasks",
+      "titleHighlight": "With Voice",
+      "subtitle": "The intelligent todo app that listens to you. Create, complete, and manage tasks using natural voice commands in English or Urdu.",
+      "cta": "Get Started",
+      "ctaSecondary": "Learn More"
+    },
+    "features": {
+      "title": "Why TaskFlow?",
+      "voice": {
+        "title": "Voice Commands",
+        "description": "Create and manage tasks hands-free using natural speech"
+      },
+      "multilingual": {
+        "title": "Multilingual",
+        "description": "Full support for English and Urdu with RTL layout"
+      },
+      "sync": {
+        "title": "Cloud Sync",
+        "description": "Your tasks stay synced across all your devices"
+      }
+    }
+  }
+}

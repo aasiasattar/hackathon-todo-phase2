@@ -1,0 +1,38 @@
+{
+  "name": "mcp-manager-agent",
+  "description": "MCP Manager Agent - Manages all MCP server connections for the hackathon project",
+  "mcpServers": {
+    "nextjs": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://nextjs.org/docs"]
+    },
+    "react": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://react.dev"]
+    },
+    "tailwind": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://tailwindcss.com/docs"]
+    },
+    "typescript": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://www.typescriptlang.org/docs"]
+    },
+    "better-auth": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://www.better-auth.com/docs"]
+    },
+    "fastapi": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://fastapi.tiangolo.com"]
+    },
+    "sqlmodel": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://sqlmodel.tiangolo.com"]
+    },
+    "neon": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://neon.tech/docs"]
+    }
+  }
+}

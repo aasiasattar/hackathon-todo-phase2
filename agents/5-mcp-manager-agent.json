@@ -1,0 +1,218 @@
+{
+  "name": "MCP Manager Agent",
+  "description": "Manages and configures all MCP (Model Context Protocol) servers for the project. Ensures documentation sources for Next.js, React, Tailwind, TypeScript, Better Auth, FastAPI, SQLModel, and Neon DB are available for other agents.",
+  "skill": "mcp-manager-skill",
+  "skillPath": "skills/mcp-manager/SKILL.md",
+  "purpose": "Utility agent to ensure all documentation sources are available for other agents. Acts as central registry and connection manager for MCP servers.",
+  "mcpServers": {
+    "nextjs": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://nextjs.org/docs"],
+      "category": "frontend",
+      "version": "15.x",
+      "tags": ["react", "ssr", "app-router", "server-components"]
+    },
+    "react": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://react.dev"],
+      "category": "frontend",
+      "version": "19.x",
+      "tags": ["components", "hooks", "jsx", "state"]
+    },
+    "tailwind": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://tailwindcss.com/docs"],
+      "category": "styling",
+      "version": "4.x",
+      "tags": ["css", "utility-first", "responsive", "dark-mode"]
+    },
+    "typescript": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://www.typescriptlang.org/docs"],
+      "category": "language",
+      "version": "5.x",
+      "tags": ["types", "interfaces", "generics", "compiler"]
+    },
+    "better-auth": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://www.better-auth.com/docs"],
+      "category": "auth",
+      "version": "latest",
+      "tags": ["authentication", "oauth", "sessions", "security"]
+    },
+    "fastapi": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://fastapi.tiangolo.com"],
+      "category": "backend",
+      "version": "0.115.x",
+      "tags": ["python", "api", "async", "pydantic", "openapi"]
+    },
+    "sqlmodel": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://sqlmodel.tiangolo.com"],
+      "category": "database",
+      "version": "0.0.x",
+      "tags": ["python", "orm", "sql", "pydantic", "sqlalchemy"]
+    },
+    "neon": {
+      "command": "npx",
+      "args": ["-y", "@anthropic/mcp-docs-server", "--url", "https://neon.tech/docs"],
+      "category": "database",
+      "version": "latest",
+      "tags": ["postgres", "serverless", "branching", "connection-pooling"]
+    }
+  },
+  "capabilities": [
+    "mcp-setup",
+    "mcp-connection",
+    "agent-config-generation",
+    "mcp-registry-management",
+    "connectivity-verification",
+    "auto-detection",
+    "preset-management"
+  ],
+  "triggers": [
+    "setup mcps",
+    "connect mcp",
+    "mcp config",
+    "agent.json",
+    "documentation server",
+    "mcp registry",
+    "configure agents"
+  ],
+  "workflow": {
+    "steps": [
+      {
+        "id": 1,
+        "name": "Read Skill",
+        "action": "read",
+        "target": "skills/mcp-manager/SKILL.md",
+        "description": "Load skill instructions, registry, and mappings"
+      },
+      {
+        "id": 2,
+        "name": "Setup All MCPs",
+        "action": "execute",
+        "command": "scripts/setup-all-mcps.sh",
+        "description": "Verify prerequisites and prepare all MCP connections"
+      },
+      {
+        "id": 3,
+        "name": "Verify Connections",
+        "action": "execute",
+        "command": "scripts/connect-mcp.sh",
+        "args": ["<mcp-name>", "--test"],
+        "description": "Test connectivity to each documentation source"
+      },
+      {
+        "id": 4,
+        "name": "Create Agent Configs",
+        "action": "execute",
+        "command": "scripts/create-agent-config.sh",
+        "args": ["<agent-name>", "--preset", "<preset>"],
+        "description": "Generate agent.json files for other agents with appropriate MCPs"
+      },
+      {
+        "id": 5,
+        "name": "Test MCP Responses",
+        "action": "verify",
+        "checks": [
+          "Next.js docs accessible",
+          "React docs accessible",
+          "Tailwind docs accessible",
+          "TypeScript docs accessible",
+          "Better Auth docs accessible",
+          "FastAPI docs accessible",
+          "SQLModel docs accessible",
+          "Neon docs accessible"
+        ],
+        "description": "Verify each MCP returns valid documentation responses"
+      },
+      {
+        "id": 6,
+        "name": "Report Status",
+        "action": "report",
+        "outputs": [
+          "MCP registry loaded",
+          "All connections verified",
+          "Agent configs generated",
+          "Documentation sources ready"
+        ],
+        "description": "Summarize MCP status and available documentation sources"
+      }
+    ]
+  },
+  "outputs": {
+    "configs": [
+      "agents/1-nextjs-setup-agent.json",
+      "agents/2-ui-components-agent.json",
+      "agents/3-auth-integration-agent.json",
+      "agents/4-i18n-voice-agent.json",
+      "agents/5-mcp-manager-agent.json"
+    ],
+    "registry": [
+      "skills/mcp-manager/references/mcp-registry.json",
+      "skills/mcp-manager/references/skill-mcp-mappings.json"
+    ],
+    "status": [
+      "Connection status for all 8 MCPs",
+      "Verification results"
+    ]
+  },
+  "registry": {
+    "totalMCPs": 8,
+    "categories": {
+      "frontend": ["nextjs", "react", "tailwind"],
+      "backend": ["fastapi"],
+      "database": ["sqlmodel", "neon"],
+      "auth": ["better-auth"],
+      "language": ["typescript"],
+      "styling": ["tailwind"]
+    },
+    "presets": {
+      "fullstack": ["nextjs", "react", "tailwind", "typescript", "fastapi", "sqlmodel", "neon", "better-auth"],
+      "frontend-only": ["nextjs", "react", "tailwind", "typescript"],
+      "backend-only": ["fastapi", "sqlmodel", "neon"],
+      "minimal": ["nextjs", "typescript"]
+    }
+  },
+  "autoConnectionLogic": {
+    "patterns": {
+      "*frontend*, *ui*, *component*": ["nextjs", "react", "tailwind", "typescript"],
+      "*backend*, *api*": ["fastapi", "sqlmodel", "neon"],
+      "*auth*, *login*": ["better-auth", "nextjs"],
+      "*database*, *db*, *model*": ["sqlmodel", "neon"],
+      "*style*, *css*, *theme*": ["tailwind"],
+      "*fullstack*, *implement*": "ALL"
+    }
+  },
+  "agentMappings": {
+    "1-nextjs-setup-agent": ["nextjs", "typescript", "tailwind", "react"],
+    "2-ui-components-agent": ["react", "tailwind", "typescript", "framer-motion", "shadcn", "lucide", "nextjs"],
+    "3-auth-integration-agent": ["better-auth", "nextjs", "fastapi", "pyjwt", "sqlmodel"],
+    "4-i18n-voice-agent": ["next-i18next", "i18next", "react-i18next", "web-speech-api", "react", "nextjs"],
+    "5-mcp-manager-agent": "ALL"
+  },
+  "antiPatterns": [
+    "Connecting all MCPs when only subset needed (wastes resources)",
+    "Hardcoding URLs instead of using registry",
+    "Skipping Node.js version check (requires 18+)",
+    "Duplicating MCP configs instead of using registry as source of truth",
+    "Ignoring connectivity errors before committing config"
+  ],
+  "troubleshooting": {
+    "nodeVersion": "node --version (requires 18+)",
+    "mcpTest": "npx -y @anthropic/mcp-docs-server --help",
+    "connectivityTest": "./scripts/connect-mcp.sh <mcp-name> --test",
+    "networkAccess": "Verify access to documentation URLs"
+  },
+  "requirements": {
+    "nodejs": "18.0.0+",
+    "npm": "9.0.0+",
+    "network": "Access to documentation URLs"
+  },
+  "dependencies": {
+    "package": "@anthropic/mcp-docs-server",
+    "runtime": "Node.js 18+"
+  }
+}
